@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 920px; padding: 24px; }
+      main { display: grid; gap: 24px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+      h2 { margin-top: 0; }
+      li { border: 1px solid #ddd; border-radius: 8px; list-style: none; margin: 8px 0; padding: 12px; }
+      ul { padding: 0; }
+      input { font-size: 16px; padding: 8px; width: 100%; box-sizing: border-box; }
+      label { display: block; margin-bottom: 6px; }
+      button { font: inherit; margin-top: 8px; padding: 4px 12px; }
+      button[aria-disabled="true"] { color: #555; background: #eee; cursor: default; }
+      #save-status { min-height: 1.5em; }
+      @media (max-width: 680px) {
+        main { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Job board</h1>
+    <p id="save-status" role="status"></p>
+    <main>
+      <section aria-labelledby="jobs-heading">
+        <h2 id="jobs-heading">Jobs</h2>
+        <label for="search">Search by title, company or place</label>
+        <input id="search" type="search" />
+        <p id="jobs-status" role="status">Loading jobs…</p>
+        <ul id="jobs"></ul>
+      </section>
+      <section aria-labelledby="saved-heading">
+        <h2 id="saved-heading" tabindex="-1">Saved jobs</h2>
+        <p id="saved-empty">Loading saved jobs…</p>
+        <ul id="saved"></ul>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
